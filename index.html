@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KADAM.VINAYAK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-deep: #07050c;
+            --bg-deep-2: #0c0714;
+            --glass: rgba(168, 85, 247, 0.045);
+            --glass-strong: rgba(168, 85, 247, 0.09);
+            --border-glass: rgba(168, 85, 247, 0.22);
+            --border-glass-hover: rgba(57, 255, 106, 0.55);
+            --accent-blue: #a855f7;
+            --accent-cyan: #39ff6a;
+            --accent-violet: #7c3aed;
+            --text-primary: #f1eafc;
+            --text-secondary: #a596c4;
+            --text-tertiary: #564a70;
+            --success: #39ff6a;
+        }
+
+        body {
+            background: var(--bg-deep);
+            color: var(--text-secondary);
+            font-family: 'Chakra Petch', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Ambient aurora glow field — replaces flat scanline texture */
+        body::before {
+            content: '';
+            position: fixed; top: -20%; left: -10%; width: 70%; height: 70%;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.10) 0%, transparent 70%);
+            pointer-events: none; z-index: 1; filter: blur(10px);
+        }
+        body::after {
+            content: '';
+            position: fixed; bottom: -25%; right: -15%; width: 75%; height: 75%;
+            background: radial-gradient(circle, rgba(57, 255, 106, 0.09) 0%, transparent 70%);
+            pointer-events: none; z-index: 1; filter: blur(10px);
+        }
+
+        /* Fine fluent grid */
+        .grid-bg {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background-image:
+                linear-gradient(rgba(168, 85, 247, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.035) 1px, transparent 1px);
+            background-size: 56px 56px; pointer-events: none; z-index: -1;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 90%);
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; height: 64px;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 44px; background: rgba(6, 9, 16, 0.72); backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            z-index: 1000; border-bottom: 1px solid var(--border-glass);
+        }
+
+        nav .logo {
+            font-family: 'Black Ops One', cursive; font-size: 14px; color: var(--text-primary);
+            letter-spacing: 0.5px; text-decoration: none;
+            transition: letter-spacing 0.3s ease, opacity 0.3s ease;
+            display: inline-flex; align-items: center; gap: 10px;
+        }
+        nav .logo::before {
+            content: ''; width: 7px; height: 7px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            box-shadow: 0 0 12px rgba(168, 85, 247, 0.8);
+        }
+        nav .logo:hover { letter-spacing: 1px; opacity: 0.85; }
+
+        nav .links { list-style: none; display: flex; gap: 36px; }
+        nav .links a {
+            color: var(--text-secondary); text-decoration: none; font-size: 13px; font-weight: 500;
+            letter-spacing: 0.3px; transition: color 0.3s ease; position: relative; padding-bottom: 4px;
+        }
+        nav .links a::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px; border-radius: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+            transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+        }
+        nav .links a:hover::after { transform: scaleX(1); }
+        nav .links a:hover { color: var(--text-primary); }
+
+        /* Hero */
+        #hero { height: 100vh; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 0 24px; }
+
+        .loading-text {
+            font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent-blue);
+            letter-spacing: 4px; margin-bottom: 24px; opacity: 0.85;
+        }
+
+        .name-glow {
+            font-family: 'Black Ops One', cursive;
+            font-size: clamp(28px, 7vw, 78px);
+            background: linear-gradient(160deg, #ffffff 8%, #d9b8ff 45%, #39ff6a 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.45)) drop-shadow(0 0 60px rgba(57, 255, 106, 0.2));
+            letter-spacing: 0px; text-align: center; line-height: 1.15;
+            animation: neonPulse 2.6s ease-in-out infinite;
+            max-width: 100%; word-break: break-word; overflow-wrap: break-word;
+            position: relative; display: inline-block; cursor: default;
+            transition: transform 0.35s cubic-bezier(.2,.8,.2,1), letter-spacing 0.35s ease, filter 0.35s ease;
+        }
+        .name-glow span { display: inline-block; }
+
+        .name-glow:hover {
+            transform: scale(1.05);
+            letter-spacing: 2px;
+            animation: neonPulse 2.6s ease-in-out infinite, glitchShake 0.35s steps(2) infinite;
+            filter: drop-shadow(0 0 40px rgba(168, 85, 247, 0.7)) drop-shadow(0 0 90px rgba(57, 255, 106, 0.4)) drop-shadow(0 0 24px rgba(57, 255, 106, 0.4));
+        }
+
+        /* RGB-split glitch layers, revealed only on hover */
+        .name-glow::before,
+        .name-glow::after {
+            content: attr(data-text);
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: none; -webkit-text-fill-color: initial;
+            opacity: 0; pointer-events: none; z-index: -1;
+            transition: opacity 0.2s ease;
+        }
+        .name-glow::before { color: var(--accent-cyan); text-shadow: 0 0 14px rgba(57, 255, 106, 0.75); }
+        .name-glow::after  { color: var(--accent-violet); text-shadow: 0 0 14px rgba(57, 255, 106, 0.75); }
+
+        .name-glow:hover::before {
+            opacity: 0.55;
+            animation: glitchTop 0.5s infinite linear alternate-reverse;
+        }
+        .name-glow:hover::after {
+            opacity: 0.55;
+            animation: glitchBottom 0.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitchShake {
+            0%   { transform: translate(0, 0) scale(1.05); }
+            25%  { transform: translate(-2px, 1px) scale(1.05); }
+            50%  { transform: translate(2px, -1px) scale(1.05); }
+            75%  { transform: translate(-1px, -2px) scale(1.05); }
+            100% { transform: translate(1px, 2px) scale(1.05); }
+        }
+        @keyframes glitchTop {
+            0%   { transform: translate(0, 0); clip-path: inset(0 0 60% 0); }
+            50%  { transform: translate(-4px, -2px); clip-path: inset(20% 0 30% 0); }
+            100% { transform: translate(-2px, 1px); clip-path: inset(50% 0 0 0); }
+        }
+        @keyframes glitchBottom {
+            0%   { transform: translate(0, 0); clip-path: inset(60% 0 0 0); }
+            50%  { transform: translate(4px, 2px); clip-path: inset(30% 0 20% 0); }
+            100% { transform: translate(2px, -1px); clip-path: inset(0 0 50% 0); }
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.45)) drop-shadow(0 0 60px rgba(57, 255, 106, 0.2)); }
+            50%      { filter: drop-shadow(0 0 42px rgba(168, 85, 247, 0.65)) drop-shadow(0 0 80px rgba(57, 255, 106, 0.35)); }
+        }
+
+        @media (max-width: 480px) {
+            .name-glow span { display: block; }
+        }
+
+        .line-glow {
+            height: 2px; background: linear-gradient(to right, var(--accent-blue), transparent);
+            margin: 44px auto 0; width: 0; border-radius: 2px;
+            animation: lineGrow 1.5s ease forwards 1.2s;
+            transition: box-shadow 0.35s ease, width 0.35s ease, background 0.35s ease;
+        }
+        @keyframes lineGrow { to { width: 220px; } }
+        #hero:has(.name-glow:hover) .line-glow {
+            width: 320px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-cyan), transparent);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.7);
+        }
+
+        .loading-indicator {
+            font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--success);
+            letter-spacing: 2px; margin-top: 22px; opacity: 0.9;
+        }
+        .loading-indicator [char]::after { content: '|'; animation: blink 1s step-end infinite; }
+        @keyframes blink { from, to { opacity: 0.2; } 50% { opacity: 1; } }
+
+        /* Sections */
+        section { padding: 90px 40px; max-width: 1040px; margin: 0 auto; display: none; }
+        .section-title {
+            font-family: 'Black Ops One', cursive; font-size: 21px; color: var(--text-primary);
+            margin-bottom: 10px; letter-spacing: 0.5px; display: flex; align-items: center; gap: 12px;
+        }
+        .section-title::before {
+            content: ''; display: inline-block; width: 22px; height: 2px; border-radius: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+        }
+        .section-subtitle { font-size: 14px; color: var(--text-tertiary); letter-spacing: 0.2px; margin-bottom: 40px; }
+
+        /* Shared glass panel treatment */
+        .about-card, .project-card, .link-card {
+            background: var(--glass);
+            border: 1px solid var(--border-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        .about-card::before, .project-card::before, .link-card::before {
+            content: ''; position: absolute; inset: 0; border-radius: 16px; padding: 1px;
+            background: linear-gradient(135deg, rgba(168,85,247,0.35), transparent 40%, rgba(57,255,106,0.25));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
+        }
+        .about-card:hover::before, .project-card:hover::before, .link-card:hover::before { opacity: 1; }
+
+        /* About */
+        .about-card { padding: 38px; display: flex; gap: 30px; }
+        .about-text p { line-height: 1.9; font-size: 15px; color: var(--text-secondary); margin-bottom: 16px; }
+        .about-text p:last-child { margin-bottom: 0; }
+
+        /* Skills */
+        .skills-container { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+        .skill-tag {
+            background: var(--glass); border: 1px solid var(--border-glass); border-radius: 999px;
+            padding: 11px 22px; font-size: 13px; font-weight: 500; color: var(--text-primary);
+            letter-spacing: 0.2px; transition: all 0.3s cubic-bezier(.2,.8,.2,1); cursor: default;
+            backdrop-filter: blur(12px);
+        }
+        .skill-tag:hover {
+            background: var(--glass-strong); border-color: var(--border-glass-hover);
+            box-shadow: 0 0 24px rgba(168,85,247,0.18); transform: translateY(-2px);
+        }
+
+        /* Projects */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; margin-top: 10px; }
+        .project-card { padding: 30px; transition: all 0.35s cubic-bezier(.2,.8,.2,1); }
+        .project-card:hover { transform: translateY(-6px); border-color: var(--border-glass-hover); box-shadow: 0 20px 50px -20px rgba(168,85,247,0.35); }
+        .project-card h3 { font-family: 'Black Ops One', cursive; font-size: 14px; color: var(--text-primary); margin-bottom: 12px; letter-spacing: 0.3px; }
+        .project-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 20px; }
+        .project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+        .project-tag {
+            background: rgba(57,255,106,0.08); border: 1px solid rgba(57,255,106,0.28); border-radius: 999px;
+            padding: 5px 13px; font-size: 11px; font-weight: 500; color: var(--success);
+        }
+        .project-link {
+            display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 9px 20px;
+            border-radius: 999px; background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3);
+            color: var(--accent-blue); text-decoration: none; font-size: 12.5px; font-weight: 500;
+            letter-spacing: 0.2px; transition: all 0.3s ease;
+        }
+        .project-link:hover { background: rgba(168,85,247,0.2); box-shadow: 0 0 26px rgba(168,85,247,0.28); color: #cddcff; }
+
+        /* Contact */
+        .links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; margin-top: 10px; }
+        .link-card { text-align: center; padding: 36px 20px; transition: all 0.3s cubic-bezier(.2,.8,.2,1); }
+        .link-card:hover { border-color: var(--border-glass-hover); box-shadow: 0 16px 40px -18px rgba(168,85,247,0.35); transform: translateY(-4px); }
+        .link-card h3 {
+            font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 11px; color: var(--text-tertiary);
+            margin-bottom: 12px; letter-spacing: 2px;
+        }
+        .link-card a { display: block; text-decoration: none; color: var(--text-primary); font-size: 13.5px; font-weight: 500; letter-spacing: 0.1px; transition: all 0.3s; word-break: break-word; }
+        .link-card a:hover { color: var(--accent-cyan); }
+        .link-card span { display: block; font-family: 'Black Ops One', cursive; font-size: 11px; color: var(--text-tertiary); letter-spacing: 0.5px; }
+
+        /* Footer */
+        footer {
+            text-align: center; padding: 44px 20px; font-family: 'JetBrains Mono', monospace;
+            font-size: 11px; color: var(--text-tertiary); letter-spacing: 2px; border-top: 1px solid var(--border-glass);
+        }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed; bottom: 30px; right: 30px; background: var(--glass-strong);
+            border: 1px solid var(--border-glass); border-radius: 50%; backdrop-filter: blur(12px);
+            color: var(--text-primary); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 999; opacity: 0; transition: all 0.3s ease; font-size: 16px;
+        }
+        .scroll-top.visible { opacity: 1; }
+        .scroll-top:hover { border-color: var(--border-glass-hover); box-shadow: 0 0 24px rgba(168,85,247,0.3); transform: translateY(-2px); }
+
+        /* Hide hero on load */
+        #hero { opacity: 0; transition: opacity 0.6s ease; }
+        #hero.visible { opacity: 1; }
+
+        /* ═══════ PRELOADER ═══════ */
+        #preloader {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--bg-deep); z-index: 3000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 28px; transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        .preloader-logo {
+            font-family: 'Black Ops One', cursive; font-size: clamp(20px, 4vw, 30px);
+            color: var(--text-primary); letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.5), 0 0 44px rgba(57, 255, 106, 0.25);
+            animation: preloaderFlicker 2.6s linear infinite;
+        }
+        @keyframes preloaderFlicker {
+            0%, 92%, 100% { opacity: 1; }
+            93% { opacity: 0.4; }
+            94% { opacity: 1; }
+            95% { opacity: 0.3; }
+            96% { opacity: 1; }
+        }
+
+        .preloader-status {
+            font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--success);
+            letter-spacing: 3px; min-height: 16px;
+            text-shadow: 0 0 10px rgba(57, 255, 106, 0.5);
+        }
+        .preloader-status::after { content: '_'; animation: blink 0.8s step-end infinite; }
+
+        .preloader-bar-wrap {
+            width: min(320px, 70vw); height: 3px; background: rgba(168, 85, 247, 0.12); border-radius: 2px;
+            position: relative; overflow: hidden;
+        }
+        .preloader-bar-fill {
+            height: 100%; width: 0%; border-radius: 2px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-cyan));
+            box-shadow: 0 0 14px rgba(168, 85, 247, 0.9), 0 0 28px rgba(168, 85, 247, 0.5);
+            transition: width 0.12s linear;
+        }
+        .preloader-bar-wrap::before {
+            content: ''; position: absolute; top: 0; left: -40%; width: 40%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.5), transparent);
+            animation: preloaderSweep 1.4s ease-in-out infinite;
+        }
+        @keyframes preloaderSweep {
+            0% { left: -40%; }
+            100% { left: 100%; }
+        }
+
+        .preloader-percent {
+            font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 13px; color: var(--text-primary);
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 640px) {
+            nav { padding: 0 22px; }
+            nav .links { gap: 20px; }
+            section { padding: 70px 22px; }
+            .about-card { flex-direction: column; padding: 28px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- ═══════ PRELOADER ═══════ -->
+<div id="preloader">
+    <div class="preloader-logo">KADAM.VINAYAK</div>
+    <div class="preloader-bar-wrap"><div class="preloader-bar-fill" id="preloaderBar"></div></div>
+    <div class="preloader-percent" id="preloaderPercent">0%</div>
+    <div class="preloader-status" id="preloaderStatus">FETCHING PROFILE</div>
+</div>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav>
+    <a href="#" class="logo">KADAM.VINAYAK</a>
+    <ul class="links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- ═══════ HERO (Loading) ═══════ -->
+<div id="hero">
+    <p class="loading-text">INITIALIZING PORTFOLIO...</p>
+    <h1 class="name-glow" data-text="KADAM.VINAYAK"><span>KADAM</span><span>.VINAYAK</span></h1>
+    <div class="line-glow"></div>
+    <p class="loading-indicator">&gt; loading asset<span></span></p>
+</div>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section id="about">
+    <h2 class="section-title">ABOUT ME</h2>
+    <p class="section-subtitle">Student · Developer in Progress · Open to Learning</p>
+    <div class="about-card">
+        <div class="about-text">
+            <p>I'm a student passionate about building things with code.</p>
+            <p>Currently learning Python and exploring Networking, Linux, and new technologies every day.</p>
+            <p>This portfolio is my journey — it's still growing. Every project I share represents something I've learned along the way.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ SKILLS ═══════ -->
+<section id="skills">
+    <h2 class="section-title">SKILLS</h2>
+    <p class="section-subtitle">What I know and am learning right now</p>
+    <div class="skills-container">
+        <div class="skill-tag">Python</div>
+        <div class="skill-tag">Bash / Shell Scripting</div>
+        <div class="skill-tag">Linux / Terminal</div>
+        <div class="skill-tag">Git / GitHub</div>
+        <div class="skill-tag">Networking Basics</div>
+    </div>
+</section>
+
+<!-- ═══════ PROJECTS ═══════ -->
+<section id="projects">
+    <h2 class="section-title">PROJECTS</h2>
+    <p class="section-subtitle">Check out my work on GitHub</p>
+    <div class="projects-grid">
+
+        <div class="project-card">
+            <h3>CLI tools in Python</h3>
+            <p>A simple simple CLI tools built with Python. I'm learning to build real projects.</p>
+            <div class="project-tags"><span class="project-tag">Python</span></div>
+            <a href="https://github.com/Vinayak12-rgb/Basic-Projects-Python-" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+
+
+        <div class="project-card">
+            <h3>Terminal Utility</h3>
+            <p>A small Linux terminal tool I built to practice scripting and file operations.</p>
+            <div class="project-tags"><span class="project-tag">Bash</span><span class="project-tag">Linux</span></div>
+            <a href="https://github.com/Vinayak12-rgb/Basic-Bash-Projects" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section id="contact">
+    <h2 class="section-title">CONNECT</h2>
+    <p class="section-subtitle">Let's talk! Here are my links:</p>
+    <div class="links-grid">
+        <div class="link-card">
+            <h3>GITHUB</h3>
+            <a href="https://github.com/Vinayak12-rgb" target="_blank">https://github.com/Vinayak12-rgb</a>
+        </div>
+        <div class="link-card">
+            <h3>EMAIL</h3>
+            <a href="mailto:12415305v@gmail.com">12415305v@gmail.com</a>
+        </div>
+        <div class="link-card">
+            <h3>PHONE</h3>
+            <a href="tel:+919960610604">+91 9960 610604</a>
+        </div>
+        <div class="link-card">
+            <h3>LINKEDIN</h3>
+            <span>coming soon</span>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>&copy; 2026 KADAM.VINAYAK · My Portfolio</footer>
+
+<button class="scroll-top" id="scrollTop">↑</button>
+
+<script>
+    // ═══ Preloader sequence (boot animation) ═══
+    (function () {
+        const bar = document.getElementById('preloaderBar');
+        const percentEl = document.getElementById('preloaderPercent');
+        const statusEl = document.getElementById('preloaderStatus');
+        const preloader = document.getElementById('preloader');
+        const hero = document.getElementById('hero');
+
+        const statusMessages = [
+            'ESTABLISHING CONNECTION',
+            'FETCHING PROFILE',
+            'LOADING ASSETS',
+            'COMPILING SKILLS',
+            'READY'
+        ];
+
+        let progress = 0;
+        let statusIndex = 0;
+        statusEl.textContent = statusMessages[0];
+
+        const progressInterval = setInterval(() => {
+            // Uneven increments feel more like a real boot sequence
+            progress += Math.random() * 9 + 3;
+            if (progress >= 100) progress = 100;
+
+            bar.style.width = progress + '%';
+            percentEl.textContent = Math.floor(progress) + '%';
+
+            const nextStatusIndex = Math.min(
+                Math.floor((progress / 100) * (statusMessages.length - 1)),
+                statusMessages.length - 1
+            );
+            if (nextStatusIndex !== statusIndex) {
+                statusIndex = nextStatusIndex;
+                statusEl.textContent = statusMessages[statusIndex];
+            }
+
+            if (progress >= 100) {
+                clearInterval(progressInterval);
+                statusEl.textContent = statusMessages[statusMessages.length - 1];
+
+                setTimeout(() => {
+                    preloader.classList.add('hidden');
+                    hero.classList.add('visible');
+
+                    // After the hero name has had a moment to shine, reveal the page
+                    setTimeout(() => {
+                        hero.style.display = 'none';
+                        document.querySelectorAll('section').forEach(s => s.style.display = 'block');
+                    }, 1800);
+                }, 400);
+            }
+        }, 140);
+    })();
+
+    // Scroll to top button visibility
+    const scrollTopBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+        scrollTopBtn.classList.toggle('visible', window.scrollY > 300);
+    });
+
+    scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
